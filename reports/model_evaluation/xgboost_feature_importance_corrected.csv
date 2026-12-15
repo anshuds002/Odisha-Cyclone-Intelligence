@@ -1,0 +1,16 @@
+feature,importance
+wind_speed_kt,0.3926031
+previous_wind_3h,0.26726824
+distance_from_land,0.09436482
+NEWDELHI_PRES,0.061102126
+wind_change_6h,0.057069547
+previous_wind_6h,0.029529486
+month_cos,0.022769146
+wind_change_3h,0.020781027
+latitude,0.0196659
+longitude,0.007364261
+previous_pressure_3h,0.006120359
+hour_sin,0.0059497817
+previous_pressure_6h,0.0056584957
+month_sin,0.0054788617
+hour_cos,0.0042747394

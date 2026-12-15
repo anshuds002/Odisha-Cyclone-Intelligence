@@ -1,0 +1,5 @@
+feature,total_rows,matched_rows,mismatched_rows,accuracy_percentage
+previous_wind_3h,3295,3295,0,100.0
+previous_wind_6h,3295,3295,0,100.0
+previous_pressure_3h,3295,3295,0,100.0
+previous_pressure_6h,3295,3295,0,100.0
