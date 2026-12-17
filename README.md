@@ -177,23 +177,39 @@ The corrected XGBoost model identified the following influential features:
 
 These values represent model feature importance scores. They indicate the model's reliance on individual features and do not establish causal relationships.
 
-## 📉 Model Evaluation Visualizations
+## 📉 Project Visualizations
 
-The project generates visualizations for understanding model performance, including:
+### 1. Odisha Regional Cyclone Wind Map
 
-- Actual vs. Predicted Wind Speed
-- Model Error Comparison
-- R² Score Comparison
-- Prediction Error Distribution
-- Feature Importance Comparison
+Shows the geographical distribution of historical cyclone wind observations in the Odisha regional study area.
 
-Evaluation outputs are stored in:
+![Odisha Regional Wind Map](reports/eda/05_odisha_regional_wind_map.png)
 
-`reports/model_evaluation/`
+### 2. Actual vs. Predicted Wind Speed
 
-Exploratory analysis outputs are stored in:
+Compares actual cyclone wind speeds with predictions from the corrected XGBoost model.
 
-`reports/eda/`
+![Actual vs Predicted Wind Speed](reports/model_evaluation/corrected_actual_vs_predicted.png)
+
+### 3. Feature Importance Comparison
+
+Highlights the relative importance of input features used by the evaluated models.
+
+![Feature Importance Comparison](reports/model_evaluation/corrected_feature_importance_comparison.png)
+
+### 4. Model Error Comparison
+
+Compares the prediction errors of Random Forest, XGBoost, and the persistence baseline.
+
+![Model Error Comparison](reports/model_evaluation/corrected_model_error_comparison.png)
+
+### 5. Prediction Error Distribution
+
+Visualizes the distribution of prediction errors from the corrected model evaluation.
+
+![Prediction Error Distribution](reports/model_evaluation/corrected_prediction_error_distribution.png)
+
+All visualizations are generated from the project's analysis and model evaluation outputs.
 
 ## 🛠️ Technologies Used
 
