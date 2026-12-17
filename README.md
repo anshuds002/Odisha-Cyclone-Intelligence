@@ -1,172 +1,170 @@
 # 🌪️ Odisha Cyclone Intelligence
 
-**A Data Science and Machine Learning Project for Historical Cyclone Analysis and 12-Hour-Ahead Wind Speed Prediction**
+### Historical Cyclone Analysis and 12-Hour-Ahead Wind Speed Prediction Using Machine Learning
 
 ## 📌 Project Overview
 
-Odisha Cyclone Intelligence is a Data Science and Machine Learning project focused on analyzing historical tropical cyclone data, with particular attention to the Odisha coastal region of India.
+Odisha Cyclone Intelligence is a Data Science and Machine Learning project focused on analyzing historical tropical cyclone observations, with particular attention to the coastal region of Odisha, India.
 
-The project aims to study historical cyclone behaviour, wind intensity, atmospheric pressure, geographical movement, and changes in wind speed over time.
+The project investigates historical cyclone behaviour, wind intensity, atmospheric pressure, geographical movement, and changes in wind speed over time.
 
 Machine Learning models are developed to predict cyclone wind speed 12 hours ahead using historical meteorological observations and engineered features.
 
-The project demonstrates the application of data science techniques to historical cyclone analysis and predictive modelling.
+The project demonstrates an end-to-end Data Science workflow, from data preprocessing and exploratory analysis to feature engineering, temporal validation, model training, and performance evaluation.
 
 ## 🎯 Project Objectives
 
-- Analyze historical cyclone tracks affecting the Odisha region.
+- Analyze historical cyclone tracks relevant to Odisha.
 - Study the relationship between wind speed and atmospheric pressure.
 - Understand cyclone movement and geographical patterns.
 - Perform Exploratory Data Analysis (EDA).
-- Engineer meaningful meteorological and geographical features.
-- Generate historical wind-speed and pressure lag features.
+- Engineer meteorological and geographical features.
+- Generate historical 3-hour and 6-hour lag features.
 - Predict cyclone wind speed 12 hours ahead.
 - Train and evaluate Machine Learning models.
-- Compare model performance using appropriate evaluation metrics.
+- Compare model performance against a persistence baseline.
 
 ## 📊 Dataset
 
-**Primary Data Source:** IBTrACS (International Best Track Archive for Climate Stewardship).
+**Primary Data Source:** [IBTrACS – International Best Track Archive for Climate Stewardship](https://www.ncei.noaa.gov/products/international-best-track-archive)
 
-IBTrACS provides historical tropical cyclone observations collected from different meteorological agencies.
+IBTrACS provides historical tropical cyclone observations collected from meteorological agencies around the world.
 
-The project uses cyclone information such as:
+The project uses relevant variables such as:
 
-- Cyclone identification (SID)
-- Cyclone name
+- Cyclone identification (SID) and name
 - Observation date and time
-- Latitude
-- Longitude
+- Latitude and longitude
 - Wind speed
 - Atmospheric pressure
 - Distance from land
 - Storm movement information
 
-The dataset was processed and filtered for the project's regional cyclone analysis.
+The raw dataset is processed and filtered for regional cyclone analysis.
+
+**Note:** The original raw dataset is not included in this GitHub repository. Users must obtain it separately from the official IBTrACS source.
 
 ## ⚙️ Project Workflow
 
-The project follows these major stages:
-
-### 1. Data Collection
-- Collected historical tropical cyclone observations from IBTrACS.
+### 1. Data Collection and Preprocessing
+- Collected historical cyclone observations from IBTrACS.
 - Identified relevant cyclone records for regional analysis.
+- Cleaned and processed the dataset.
+- Handled missing values and selected relevant variables.
 
-### 2. Data Preprocessing
-- Cleaned and processed the raw dataset.
-- Handled missing values.
-- Selected relevant meteorological and geographical columns.
-- Prepared cyclone observations for analysis.
-
-### 3. Exploratory Data Analysis (EDA)
+### 2. Exploratory Data Analysis (EDA)
 - Analyzed historical cyclone tracks.
 - Studied wind-speed distributions.
 - Examined atmospheric pressure patterns.
 - Investigated the relationship between wind speed and pressure.
-- Created visualizations to understand cyclone behaviour.
+- Generated visualizations to understand cyclone behaviour.
 
-### 4. Feature Engineering
+### 3. Feature Engineering
+
 Created 15 input features, including:
 
-- Current wind speed.
-- Previous wind speed at 3-hour intervals.
-- Previous wind speed at 6-hour intervals.
-- Current atmospheric pressure.
-- Previous pressure at 3-hour intervals.
-- Previous pressure at 6-hour intervals.
-- Wind-speed changes.
-- Latitude and longitude.
-- Distance from land.
-- Month-based cyclical features.
-- Hour-based cyclical features.
+- Current wind speed
+- Previous wind speed at 3-hour and 6-hour intervals
+- Current atmospheric pressure
+- Previous pressure at 3-hour and 6-hour intervals
+- Wind-speed changes
+- Latitude and longitude
+- Distance from land
+- Month-based cyclical features
+- Hour-based cyclical features
 
-### 5. Temporal Feature Validation
-- Identified irregular time intervals in historical cyclone observations.
+### 4. Temporal Feature Validation
+
+Historical cyclone observations contain irregular time intervals. Simple row-based lag generation can therefore select observations that do not correspond to the intended time intervals.
+
+To address this issue:
+
 - Replaced simple row-based lag generation with exact timestamp-based matching.
-- Validated 3-hour and 6-hour historical features.
+- Validated historical 3-hour and 6-hour wind and pressure features.
 - Checked target alignment.
 - Performed feature leakage checks.
 
-### 6. Target Creation
+The corrected temporal lag features passed the validation checks.
+
+### 5. Target Creation
+
 Created the target variable:
 
 `target_wind_12h`
 
-This represents cyclone wind speed 12 hours after the current observation.
+It represents cyclone wind speed 12 hours after the current observation.
 
-### 7. Model Training
-Trained the following approaches:
+### 6. Model Training
+
+Evaluated three approaches:
 
 - Random Forest Regressor
 - XGBoost Regressor
 - Persistence Baseline
 
-### 8. Model Evaluation
-Evaluated model performance using:
+The persistence baseline assumes that future wind speed remains equal to the current observed wind speed.
+
+### 7. Model Evaluation
+
+Used the following evaluation metrics:
 
 - Mean Absolute Error (MAE)
 - Root Mean Squared Error (RMSE)
 - R-squared (R²)
 
-### 9. Model Comparison
-Compared Random Forest and XGBoost against the persistence baseline using the same test observations.
+Models were evaluated using a cyclone-grouped train-test split to prevent observations from the same cyclone appearing in both training and testing sets.
 
 ## 🧠 Machine Learning Models
 
-### Random Forest Regressor
+**Random Forest Regressor**
 
-Random Forest is an ensemble learning algorithm that combines multiple decision trees to generate predictions.
+An ensemble learning algorithm that combines multiple decision trees to generate predictions.
 
-It was used to predict cyclone wind speed 12 hours ahead.
+**XGBoost Regressor**
 
-### XGBoost Regressor
+A gradient boosting algorithm that builds decision trees sequentially to improve predictive performance.
 
-XGBoost is a gradient boosting algorithm that builds decision trees sequentially to improve prediction performance.
+**Persistence Baseline**
 
-It was used as the second Machine Learning model for cyclone wind-speed prediction.
-
-### Persistence Baseline
-
-The persistence baseline assumes that the future wind speed will remain equal to the current observed wind speed.
-
-It provides a reference point to evaluate whether the Machine Learning models improve upon a simple prediction approach.
+A reference approach that predicts future wind speed using the current observed wind speed.
 
 ## 📈 Final Model Performance
 
-The following results were obtained after correcting temporal lag-feature generation and retraining both Machine Learning models.
+The following results were obtained after correcting temporal lag-feature generation and retraining the models.
 
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
 | Random Forest | 6.6296 | 10.0968 | 0.8078 |
-| **XGBoost** | **5.6768** | **8.4548** | **0.8652** |
+| XGBoost | **5.6768** | **8.4548** | **0.8652** |
 | Persistence Baseline | 7.0468 | 12.7263 | 0.6947 |
 
-*Note: MAE and RMSE are measured in knots.*
+*MAE and RMSE are measured in knots.*
 
 ### 🏆 Best Performing Model: XGBoost
 
-XGBoost achieved the best performance among the evaluated models.
+XGBoost achieved the best performance among the evaluated approaches.
 
-Key results:
+- **MAE:** 5.6768 knots
+- **RMSE:** 8.4548 knots
+- **R²:** 0.8652
+- **MAE improvement over persistence:** 19.44%
+- **RMSE improvement over persistence:** 33.56%
 
-- MAE: 5.6768 knots
-- RMSE: 8.4548 knots
-- R²: 0.8652
-- MAE improvement over persistence baseline: 19.44%
-- RMSE improvement over persistence baseline: 33.56%
+### Evaluation Setup
 
-The evaluation used:
+| Evaluation detail | Value |
+|---|---:|
+| Training observations | 2,740 |
+| Testing observations | 555 |
+| Training cyclones | 136 |
+| Testing cyclones | 34 |
+| Cyclone overlap | 0 |
 
-- Training observations: 2,740
-- Testing observations: 555
-- Training cyclones: 136
-- Testing cyclones: 34
-
-The cyclone-grouped train-test split ensured that the test cyclones were not included in the training dataset.
+The cyclone-grouped split ensured that the test cyclones were not included in the training dataset.
 
 ## 🔍 Feature Importance
 
-The corrected XGBoost model identified the following features among its most influential inputs:
+The corrected XGBoost model identified the following influential features:
 
 | Feature | Importance |
 |---|---:|
@@ -177,13 +175,11 @@ The corrected XGBoost model identified the following features among its most inf
 | Wind Change (6h) | 0.057070 |
 | Previous Wind Speed (6h) | 0.029529 |
 
-These values represent the model's feature importance scores. They indicate model reliance, not necessarily causal relationships.
+These values represent model feature importance scores. They indicate the model's reliance on individual features and do not establish causal relationships.
 
 ## 📉 Model Evaluation Visualizations
 
-The project generates visualizations to evaluate and understand model performance.
-
-These include:
+The project generates visualizations for understanding model performance, including:
 
 - Actual vs. Predicted Wind Speed
 - Model Error Comparison
@@ -191,37 +187,25 @@ These include:
 - Prediction Error Distribution
 - Feature Importance Comparison
 
-The generated evaluation files are stored in:
+Evaluation outputs are stored in:
 
 `reports/model_evaluation/`
 
+Exploratory analysis outputs are stored in:
+
+`reports/eda/`
+
 ## 🛠️ Technologies Used
 
-**Programming Language**
-- Python
-
-**Data Analysis**
-- Pandas
-- NumPy
-
-**Data Visualization**
-- Matplotlib
-- Seaborn
-
-**Machine Learning**
-- Scikit-learn
-- XGBoost
-
-**Model Management**
-- Joblib
-
-**Development Environment**
-- Visual Studio Code
-- Jupyter Notebook
-
-**Version Control**
-- Git
-- GitHub
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn, XGBoost |
+| Model Management | Joblib |
+| Development Environment | VS Code, Jupyter Notebook |
+| Version Control | Git, GitHub |
 
 ## 📁 Project Structure
 
@@ -229,50 +213,41 @@ The generated evaluation files are stored in:
 Odisha_Cyclone_Intelligence/
 │
 ├── dashboard/
+│   └── .gitkeep
 │
 ├── data/
-│   ├── raw/
 │   └── processed/
+│       └── odisha_ml_dataset.csv
 │
 ├── models/
-│   ├── random_forest_cyclone_model_corrected.joblib
 │   └── xgboost_cyclone_model_corrected.joblib
 │
 ├── notebooks/
-│   ├── day4_create_features.py
-│   ├── day4_add_motion_time_features.py
-│   ├── day4_prepare_ml_dataset.py
-│   ├── day5_random_forest.py
-│   ├── day6_xgboost.py
-│   ├── day8_temporal_feature_audit.py
-│   ├── day8_full_target_audit.py
-│   ├── day8_feature_leakage_audit.py
-│   └── day9_compare_corrected_models.py
+│   └── Day 1–9 analysis and modelling scripts
 │
 ├── reports/
+│   ├── eda/
 │   └── model_evaluation/
 │
 ├── src/
+│   └── .gitkeep
 │
-├── venv/
-│
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-*Note: This is a high-level project structure. The actual files and subfolders may vary as development continues.*
+The raw dataset, virtual environment, intermediate datasets, and other excluded model artifacts are not included in the published repository.
 
 ## ⚠️ Limitations
 
 - Historical cyclone datasets may contain missing meteorological observations.
-- Prediction accuracy may vary across different cyclone intensity categories.
+- Prediction performance may vary across cyclone intensity categories.
 - Extreme cyclone intensity changes can be difficult to predict.
 - The model is trained on historical observations and is not a real-time forecasting system.
-- The model's predictions should not replace official meteorological forecasts or emergency warnings.
+- The results are experimental and should not replace official meteorological forecasts or emergency warnings.
 
 ## 🚀 Future Improvements
-
-The project can be extended through the following improvements:
 
 - Develop an interactive cyclone intelligence dashboard.
 - Create district-level Odisha coastal risk visualizations.
@@ -297,10 +272,8 @@ This project demonstrates practical experience in:
 - Model Evaluation
 - Predictive Analytics
 
----
-
 ## 📌 Disclaimer
 
 This project is developed for academic, learning, and portfolio purposes. It is intended for historical cyclone analysis and experimental wind-speed prediction. It is not an official cyclone forecasting or early-warning system.
 
-**Data Source:** IBTrACS – International Best Track Archive for Climate Stewardship.
+**Data Source:** [IBTrACS – NOAA National Centers for Environmental Information](https://www.ncei.noaa.gov/products/international-best-track-archive)
